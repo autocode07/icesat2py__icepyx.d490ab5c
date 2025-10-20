@@ -347,39 +347,11 @@ class Parameters:
         """
 
         if not kwargs:
-            kwargs = {}
-        else:
             self._check_valid_keys()
+        else:
+            kwargs = {}
 
         if self.partype == "required":
-            if self.check_req_values == True and kwargs == {}:
-                pass
-            else:
-                reqkeys = self.poss_keys[self._reqtype]
-                defaults = {
-                    "page_size": 10,
-                    "page_num": 1,
-                    "request_mode": "async",
-                    "include_meta": "Y",
-                }
-                for key in reqkeys:
-                    if key in kwargs:
-                        self._fmted_keys.update({key: kwargs[key]})
-                    #                 elif key in defaults:
-                    #                     if key is 'page_num':
-                    #                         pnum = math.ceil(len(is2obj.granules)/reqparams['page_size'])
-                    #                         if pnum > 0:
-                    #                             reqparams.update({key:pnum})
-                    #                         else:
-                    #                             reqparams.update({key:defaults[key]})
-                    elif key in defaults:
-                        self._fmted_keys.update({key: defaults[key]})
-                    else:
-                        pass
-
-                self._fmted_keys["page_num"] = 1
-
-        else:
             if self.check_values == True and kwargs == None:
                 pass
             else:
@@ -423,3 +395,30 @@ class Parameters:
                             k = "Boundingshape"
 
                     self._fmted_keys.update(_fmt_spatial(k, kwargs["spatial_extent"]))
+        else:
+            if self.check_req_values == True and kwargs == {}:
+                pass
+            else:
+                reqkeys = self.poss_keys[self._reqtype]
+                defaults = {
+                    "page_size": 10,
+                    "page_num": 1,
+                    "request_mode": "async",
+                    "include_meta": "Y",
+                }
+                for key in reqkeys:
+                    if key in kwargs:
+                        self._fmted_keys.update({key: kwargs[key]})
+                    #                 elif key in defaults:
+                    #                     if key is 'page_num':
+                    #                         pnum = math.ceil(len(is2obj.granules)/reqparams['page_size'])
+                    #                         if pnum > 0:
+                    #                             reqparams.update({key:pnum})
+                    #                         else:
+                    #                             reqparams.update({key:defaults[key]})
+                    elif key in defaults:
+                        self._fmted_keys.update({key: defaults[key]})
+                    else:
+                        pass
+
+                self._fmted_keys["page_num"] = 1
