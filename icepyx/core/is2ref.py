@@ -43,11 +43,25 @@ def about_dataset(dset):
     --------
     query.Query.dataset_all_info
     """
-
-    cmr_collections_url = "https://cmr.earthdata.nasa.gov/search/collections.json"
-    response = requests.get(cmr_collections_url, params={"short_name": dset})
-    results = json.loads(response.content)
-    return results
+    # Validate the dataset
+    dataset = _validate_dataset(dset)
+    
+    # Query CMR for collection metadata
+    cmr_url = "https://cmr.earthdata.nasa.gov/search/collections.json"
+    params = {
+        'short_name': dataset,
+        'provider': 'NSIDC_ECS'
+    }
+    
+    response = requests.get(cmr_url, params=params)
+    response.raise_for_status()
+    
+    data = response.json()
+    
+    if data['feed']['entry']:
+        return data['feed']['entry'][0]
+    else:
+        raise ValueError(f"No collection found for dataset {dataset}")
 
 
 # DevGoal: use a mock of this output to test later functions, such as displaying options and widgets, etc.
