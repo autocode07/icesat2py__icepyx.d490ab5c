@@ -99,14 +99,12 @@ class Granules:
     Granules object
     """
 
-    def __init__(
-        self,
-        # avail=[],
-        # orderIDs=[],
-        # files=[],
-        # session=None
-    ):
-        pass
+    def __init__(self):
+        """TODO: Implement this function"""
+        self.avail = None
+        self.orderIDs = None
+        self.files = None
+        self.session = None
         # self.avail = avail
         # self.orderIDs = orderIDs
         # self.files = files
